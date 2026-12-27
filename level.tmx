@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="45" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="21" nextobjectid="5">
+ <tileset firstgid="1" source="dfg.tsx"/>
+ <tileset firstgid="391" source="zxc.tsx"/>
+ <tileset firstgid="1066" name="card" tilewidth="24" tileheight="24" tilecount="8" columns="8">
+  <image source="assets/Card.png" width="192" height="24"/>
+  <tile id="0">
+   <animation>
+    <frame tileid="7" duration="100"/>
+    <frame tileid="6" duration="100"/>
+    <frame tileid="5" duration="100"/>
+    <frame tileid="4" duration="100"/>
+    <frame tileid="3" duration="100"/>
+    <frame tileid="2" duration="100"/>
+    <frame tileid="1" duration="100"/>
+    <frame tileid="0" duration="100"/>
+   </animation>
+  </tile>
+ </tileset>
+ <tileset firstgid="1074" source="factory_objects.tsx"/>
+ <tileset firstgid="1138" source="industrial_tiles.tsx"/>
+ <tileset firstgid="1219" name="portal" tilewidth="157" tileheight="235" tilecount="0" columns="0">
+  <image source="assets/animated/Transporter3.png" width="128" height="32"/>
+ </tileset>
+ <tileset firstgid="1219" name="portal2" tilewidth="63" tileheight="92" tilecount="0" columns="0">
+  <image source="assets/frame_01.png" width="21" height="96"/>
+ </tileset>
+ <tileset firstgid="1219" name="portal3" tilewidth="1" tileheight="1" tilecount="0" columns="0"/>
+ <tileset firstgid="1219" name="portal4" tilewidth="1" tileheight="1" tilecount="0" columns="0"/>
+ <tileset firstgid="1219" source="portal10.tsx"/>
+ <layer id="1" name="background" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJyt1VVjlgUAhuF95GgYPboZ3YzuZiO20d05ttHNRiiddpB2EEqHgtJpgoItYYItKHHxH96D6/S5D59QWFhYOtKTgYxkIjPhZCEr2chODnKSi9zkIYK85CM/BShIIQoTSSjAThGKUozilKAkpShNGcpSjvJUoCJRVKIyVahKNapTg5rUojZ1Au7UpR71iaYBDWlEY5rQlGY0pwUtaUVr2tCWdrSnAx3pRGdiiA2404WudKM7ccSTQA960ove9KEv/ejPAAYyiMEMYSjDGM4IRjIq4M5oxjCWcYwnkQkkkUwKE5nEZKYwlWlMZwYzmcVs5jCXeaSSFnBnPgtYyCIe4VEWs4SlLGM5K1jJKlazhrWs4zEe5wme5Cme5hmeDbjzHM+zng1sZBOb2cILvMhLvMwrvMprvM4bvMlWtrGdHbzF2+xkV8Cd3exhL/vYzwEOcoh3eJfDHOE93ucoxzjOCU5yitOc4SznOM+FgDsf8CEf8TGf8CkXucRnfM5lrvAFX/IVX/MN3/Id33OVa1znBj/wY8Cdn/iZX/iVm9ziN37nD/7kL/7mH/7lNnf4j/+5yz3u8/BAQqQjPRlCwXYy2stEZsLJQlaykZ0c5CQXuclDBHnJR34KUJBCFCaSIhSlGMVDwXZKUJJSlKYMZSlHeSpQkSgqUZkqVKUa1alBTWpRmzrUpR71iQ6404CGNKIxTWhKM5rTgpa0ojVtaEs72tOBjnSiMzHE0oWudKN7wJ044kmgBz3pRW/60Jd+9GcAAxnEYIYwlGEMZwQjGcVoxjCWcQF3xpPIBJJIJoWJTGIyU5jKNKYzg5nMYjZzmMs8UkljPgtYyKKAOw8AXNQaiw==
+  </data>
+ </layer>
+ <layer id="2" name="overlay" width="45" height="15" opacity="0.6" tintcolor="#aa00ff" mode="overlay">
+  <data encoding="base64" compression="zlib">
+   eJwN02ODEAYAANDrLtu2jdXSarVs21xc1jIWLtu2bdu2bdvY+/B+whscIiBgCMEMZRjDGcFIRjGaMYxlHOOZwEQmMZkpTGUa05nBTGYxmznMZR7zWcBCFrGYJSxlGctZwUpWsZo1rGUd69nARjaxmS1sZRvb2cFOdrGbPexlH/s5wEEOcZgjHOUYxznBSU5xmjOc5RznucBFLnGZK1zlGte5wU1ucZs73OUe93nAQx7xmCc85RnPecFLXvGaN7zlHe/5wEc+8ZkvfOUb3/nBT34REBgQEIJAgghJKEIThrCEIzwRiEgkIhOFqEQjOjGISSxiE4e4xCM+CUhIIhKThKQkIzkpSEkqUpOGtKQjPRnISCYyk4WsZOM3spOD38lJLnKTh7z8QT7y8ycFKMhfFKIwRShKMYpTgpKUojRlKEs5ylOBilSiMlWoSjWqU4Oa1KI2dahLPerTgIY0ojFNaMrfNKM5LWhJK1rzD21oSzva04GOdKIzXehKN/6lOz3oSS9604e+9KM/A/iPgQxiMEMIZijDGM4IRjKK0YxhLOMYzwQmMonJTGEq05jODGYyi9nMYS7zmM8CFrKIxSxhKctYzgpWsorVrGEt61jPBjayic1sYSvb2M4OdrKL3exhL/vYzwEOcojDHOEoxzjOCU5yitOc4SznOM8FLnKJy1zhKte4zg1ucovb3OEu97jPAx7yiMc84SnPeM4LXvKK17zhLe94zwc+8onPfOEr3/jOD37yi4Ag/wkkiJCEIjRhCEs4whOBiEQiMlGISjSiE4OYxCI2cYhLPOKTgIQkIjFJSEoykpOClKQiNWlISzrSk4GMZCIzWchKNn4jOzn4nZzkIjd5yMsf5CM/f1KAgvxFIQpThKIUozglKEkpSlOGspSjPBWoSCUqU4WqVKM6NahJLWpTh7rUoz4NaEgjGtOEpvxNM5rTgpa0ojX/0Ia2tKM9HehIJzrTha5041+604Oe9KI3fehLP/ozgP8YyCAGM4RghjKM4YxgJKMYzRjGMo7xTGAik5jMFKYyjenMYCazmM0c5jKP+SxgIYtYzBKWsozlrGAlq1jNGtayjvVsYCOb2MwWtrKN7exgJ7vYzR72so/9HOAghzjMEY5yjOOc4CSnOM0ZznKO81zgIpe4zBWuco3r3OAmt7jNHe5yj/s84CGPeMwTnvKM57zgJa94zRve8o73fOAjn/jMF77yje/84Ce/CAjpP4EEEZJQhCYMYQlHeCIQkUhEJgpRiUZ0YhCTWMQmDnGJR3wSkJBEJCYJSUlGclKQklSkJg1pCeZ/oy1lGQ==
+  </data>
+ </layer>
+ <layer id="6" name="untouched_walls" width="45" height="15" tintcolor="#d0d0d0">
+  <data encoding="base64" compression="zlib">
+   eJztlDEOwyAMRTP4oD0IJ4jnLp7IwjnbqLZi/dgpYag68CULkgB+fHCWZWpqKtNKv8v1HMj10Dn8bpsGuyjajubtZWqDPkXcPcwMY+xZNBjCVOkToq2xNzcOczfHWIK1ozx+HwXYkNl/Ex1f6Jy/0uGzrWvcDebcvQO7LLdn6J3LsDfjQWY8b8xzxbwlPuO5S8IcnZcE47I5WFstiIh5S3h2ZfVlHkT32cvuc/1yTnf+Y0wHt4+r+ur1c5etUYMQ6HPSRsxYP/Zuo7i+mM53HT2PfPY1gn7cZfbc5vOVx0Lnvfh+T63+q17ITo8h
+  </data>
+ </layer>
+ <layer id="15" name="pool" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjILBAZhZB9oFo2AUjIJRMApoAYRZUTEyAABCkwBp
+  </data>
+ </layer>
+ <layer id="3" name="walls" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJztlrEKwzAMRD34l0u2UOiQxrvXrt1KO6WfF5VgEMInK6kNLvTghsjBeol1JCfv3MJ86dCcbyCP5B4VAdf5z1xVrZhffnNg/iiIWq4/YrIyp/XosRFzqTfqz2taT1lD71ljtzyLdT95z8Own8asXe+Vhac2s1VpvqWtzDIbMictmW8Hzj0KNiSewSNzipjvGWZLvkrMQcmgdj5oLbBZeH45/1qfmt+Ud2VmpF9lnsjXDi3/7VJ9Jq+E6pHW
+  </data>
+ </layer>
+ <layer id="5" name="under_illision" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20MH6AAAOBjCowAAQ==
+  </data>
+ </layer>
+ <layer id="4" name="illusion" width="45" height="15" visible="0">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUDEewkQWBhwoYdfMoGAWjYBSMPAAAB7oGXg==
+  </data>
+ </layer>
+ <layer id="8" name="portal_none" width="45" height="15" visible="0">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AU0BOcZhloF4yCUTAKRsEoGAWDBwAAxzsA0A==
+  </data>
+ </layer>
+ <layer id="11" name="portal_active" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AU0BOcZRloF4yCUTAKRsEoGAWDBwAA1WsA0g==
+  </data>
+ </layer>
+ <layer id="12" name="lazer_active" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMApGAT5wlGWgXTAKRsHwBQCxBgDK
+  </data>
+ </layer>
+ <layer id="13" name="lazer_none" width="45" height="15" visible="0">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMApGAT7AxzrQLhgFo2D4AgBKpwAU
+  </data>
+ </layer>
+ <layer id="9" name="decor" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFowA3+MBCnr4cqD5bIO2FxYyfLKjqsOklF2QR0E+p+aSA73S0ayiBVGi4XKVS+OBKp2ZAcRMsciD16HqcCLglBSj/GKomF0ofxaHnDQthMwmlU2oCUsI5FkktEyt59kUBzYhmQU3/z4hwAwcR9iGH6TssZoYCxQKQxFMpCOf3QL1PkfTjKjtycKTn12TanUKkPl8kdYTSL7HgLY3TZQQW89OBYveRxGFpEJTfuNDShC8W/VpIYujq0YEVUK0lAT+C3JOBpAaUV0PR9IDShQ8Oc2DpH4Rj0NIjDIDqRhCOJzG8QWkN2XwYHux1TQ8W94HEYOIAsUMp6g==
+  </data>
+ </layer>
+ <layer id="14" name="hazards" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUkAp4WfHLC7FCMDWBICsqHgWjYBQMHkCLPD8KRg4Y6ekHAPctAPU=
+  </data>
+ </layer>
+ <layer id="16" name="switch" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMNKBBOtAu2AUjIJRMFIBAI0HAB4=
+  </data>
+ </layer>
+ <layer id="17" name="keys" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMAqoD/xZ8fNHwSigFhhNW0MbAABVSgD9
+  </data>
+ </layer>
+ <layer id="18" name="bonus_portal_none" width="45" height="15" visible="0">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRQAk4zTLQLhgFo2AUjIKhCwBMwADQ
+  </data>
+ </layer>
+ <layer id="19" name="bonus_portal_active" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRQAk4yzLQLhgFo2AUjIKhCwBXSADS
+  </data>
+ </layer>
+ <layer id="20" name="bonus_key" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMApGwSgYBUMVxLAOtAsoAwBTRwBi
+  </data>
+ </layer>
+ <layer id="7" name="ladders" width="45" height="15">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo4A+IJVl6NmVTKI5+Owl5CZS7aKWOfjUEzJr1M3UUU8vN9MT0NvN9CpfqGkPvcKImvaMupk+9gzFPE8JAABTcAtR
+  </data>
+ </layer>
+</map>
