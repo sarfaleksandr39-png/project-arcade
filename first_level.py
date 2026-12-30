@@ -1,6 +1,10 @@
 import arcade
 import random
 from player import Player
+from win_view import WinView
+from game_over_view import GameOverView
+from pause_view import PauseView
+from bonus_level_view import BonusLevelView
 
 
 MAP_PATH = "arcade3/level.tmx"
@@ -25,8 +29,8 @@ DRAW_ITEMS = [
     "illusion",
     "portal_none",
     "portal_active",
-    "lazer_active",
-    "lazer_none",
+    "laser_active",
+    "laser_none",
     "decor",
     "hazards",
     "switch",
@@ -46,6 +50,7 @@ class FirstLevel(arcade.Window):
         self.hearts = None
         self.red_chips = None
         self.bonus_chip_list = None
+        self.pause_btn_list = None
 
         self.start_x = 150
         self.start_y = 350
@@ -53,7 +58,7 @@ class FirstLevel(arcade.Window):
         self.lives = 3
         self.not_keys_found = 3
         self.total_keys = 3
-        self.lazer_on = True
+        self.laser_on = True
         self.portal_on = False
         self.bonus_portal_on = False
         self.bonus_chip = False
@@ -74,6 +79,13 @@ class FirstLevel(arcade.Window):
 
         self.is_fading = False
         self.fade_alpha = 0
+
+        self.cutscene_phase = 0
+        self.manifest_alpha = 255
+
+        self.shake_timer = 0.0
+        self.portal_cam_x = 1344 * TILE_SCALING
+        self.portal_cam_y = 352 * TILE_SCALING
 
     def setup(self):
         tile_map = arcade.load_tilemap(MAP_PATH, scaling=TILE_SCALING)
@@ -123,9 +135,15 @@ class FirstLevel(arcade.Window):
         self.cam_target_y = self.player.center_y
         self.world_camera.position = (self.cam_target_x, self.cam_target_y)
 
+        self.pause_btn = arcade.Sprite("arcade3/assets/pause.png")
+        self.pause_btn.center_x = self.width - 40
+        self.pause_btn.center_y = self.height - 40
+        self.pause_btn_list = arcade.SpriteList()
+        self.pause_btn_list.append(self.pause_btn)
+
         self.lives = 3
         self.not_keys_found = 3
-        self.lazer_on = True
+        self.laser_on = True
         self.portal_on = False
         self.bonus_portal_on = False
         self.bonus_chip = False
@@ -133,6 +151,13 @@ class FirstLevel(arcade.Window):
         self.timer = 0.0
         self.is_fading = False
         self.fade_alpha = 0
+
+        self.cutscene_phase = 0
+        self.manifest_alpha = 255
+
+        self.shake_timer = 0.0
+        self.portal_cam_x = 1344 * TILE_SCALING
+        self.portal_cam_y = 352 * TILE_SCALING
 
     def on_draw(self):
         self.clear()
@@ -153,9 +178,9 @@ class FirstLevel(arcade.Window):
             if item == "illusion":
                 continue
 
-            if self.lazer_on and item == "lazer_none":
+            if self.laser_on and item == "laser_none":
                 continue
-            elif not self.lazer_on and item == "lazer_active":
+            elif not self.laser_on and item == "laser_active":
                 continue
 
             self.scene[item].draw(pixelated=True)
@@ -172,7 +197,8 @@ class FirstLevel(arcade.Window):
                 self.scene["illusion"].draw_hit_boxes(arcade.color.YELLOW, line_thickness=2)
 
             self.scene["hazards"].draw_hit_boxes(arcade.color.RED, line_thickness=2)
-            self.scene["lazer_active"].draw_hit_boxes(arcade.color.RED, line_thickness=2)
+            self.scene["laser_active"].draw_hit_boxes(arcade.color.RED, line_thickness=2)
+            self.pause_btn_list.draw_hit_boxes(arcade.color.CYAN, line_thickness=2)
 
         if self.switch_on:
             self.switch_text.draw()
@@ -183,10 +209,16 @@ class FirstLevel(arcade.Window):
         self.red_chips.draw(pixelated=True)
         self.bonus_chip_list.draw(pixelated=True)
         self.time_text.draw()
+        self.pause_btn_list.draw(pixelated=True)
 
         if self.is_fading:
             arcade.draw_lbwh_rectangle_filled(
                 0, 0, self.width, self.height, (0, 0, 0, int(self.fade_alpha))
+            )
+
+        if self.cutscene_phase in (2, 3):
+            arcade.draw_lbwh_rectangle_filled(
+                0, 0, self.width, self.height, (255, 255, 255, int(self.manifest_alpha))
             )
              
     def on_update(self, delta_time):
@@ -199,7 +231,10 @@ class FirstLevel(arcade.Window):
                 self.player.is_dead = False
                 self.lives -= 1
                 if self.lives <= 0:
-                    self.setup()
+                    self.player.change_x = 0
+                    self.player.change_y = 0
+                    game_over_view = GameOverView(self)
+                    self.window.show_view(game_over_view)
                 else:
                     self.player.center_x = self.start_x
                     self.player.center_y = self.start_y
@@ -214,6 +249,7 @@ class FirstLevel(arcade.Window):
         self.player.right = min(self.map_width, self.player.right)
 
         self.update_camera()
+        self.shaker(delta_time)
 
         self.hearts.clear()
         self.red_chips.clear()
@@ -282,10 +318,28 @@ class FirstLevel(arcade.Window):
         for item in arcade.check_for_collision_with_list(self.player, self.scene["keys"]):
             item.remove_from_sprite_lists()
             self.not_keys_found -= 1
-
+            
             if self.not_keys_found == 0:
-                #final_scene()
-                pass
+                self.cutscene_phase = 1
+                self.shake_timer = 1.5
+                self.player.change_x = 0
+                self.player.change_y = 0
+
+        if self.cutscene_phase == 1:
+            if self.shake_timer <= 0:
+                self.cutscene_phase = 2
+                self.manifest_alpha = 0
+
+        elif self.cutscene_phase == 2:
+            self.manifest_alpha = min(255, self.manifest_alpha + 510 * delta_time)
+            if self.manifest_alpha >= 255:
+                self.portal_on = True
+                self.cutscene_phase = 3
+
+        elif self.cutscene_phase == 3:
+            self.manifest_alpha = max(0, self.manifest_alpha - 255 * delta_time)
+            if self.manifest_alpha <= 0:
+                self.cutscene_phase = 0 
 
         for item in arcade.check_for_collision_with_list(self.player, self.scene["bonus_key"]):
             item.remove_from_sprite_lists()
@@ -295,15 +349,30 @@ class FirstLevel(arcade.Window):
         if self.bonus_portal_on and arcade.check_for_collision_with_list(self.player, self.scene["bonus_portal_active"]):
             self.is_fading = True
 
+        if self.portal_on and arcade.check_for_collision_with_list(self.player, self.scene["portal_active"]):
+            self.is_fading = True
+
         if self.is_fading:
             self.fade_alpha = min(255, self.fade_alpha + 255 * delta_time)
             if self.fade_alpha >= 255:
-                #next level
-                pass
+                if arcade.check_for_collision_with_list(self.player, self.scene["bonus_portal_active"]):
+                    self.player.change_x = 0
+                    self.player.change_y = 0
+                    bonus_level_view = BonusLevelView(self)
+                    self.window.show_view(bonus_level_view)
+                    
+                elif arcade.check_for_collision_with_list(self.player, self.scene["portal_active"]):
+                    self.player.change_x = 0
+                    self.player.change_y = 0
+                    win_view = WinView(self)
+                    self.window.show_view(win_view)
+
+        if self.portal_on and arcade.check_for_collision_with_list(self.player, self.scene["portal_active"]):
+            self.is_fading_main = True
 
         deadly_items = [arcade.check_for_collision_with_list(self.player, self.scene["hazards"]),]
-        if self.lazer_on:
-            deadly_items.append(arcade.check_for_collision_with_list(self.player, self.scene["lazer_active"]))
+        if self.laser_on:
+            deadly_items.append(arcade.check_for_collision_with_list(self.player, self.scene["laser_active"]))
 
         if any(deadly_items):
             self.player.change_x = 0
@@ -311,23 +380,33 @@ class FirstLevel(arcade.Window):
             self.player.start_death()
         
     def update_camera(self):
-        diff_x = self.player.center_x - self.cam_target_x
-        if diff_x > DEADZONE_X:
-            self.cam_target_x = self.player.center_x - DEADZONE_X
-        elif diff_x < -DEADZONE_X:
-            self.cam_target_x = self.player.center_x + DEADZONE_X
+        if self.cutscene_phase > 0:
+            target_x = self.portal_cam_x
+            target_y = self.portal_cam_y
 
-        diff_y = self.player.center_y - self.cam_target_y
-        if diff_y > DEADZONE_Y:
-            self.cam_target_y = self.player.center_y - DEADZONE_Y
-        elif diff_y < -DEADZONE_Y:
-            self.cam_target_y = self.player.center_y + DEADZONE_Y
+            self.cam_target_x = self.player.center_x
+            self.cam_target_y = self.player.center_y
+        else:
+            diff_x = self.player.center_x - self.cam_target_x
+            if diff_x > DEADZONE_X:
+                self.cam_target_x = self.player.center_x - DEADZONE_X
+            elif diff_x < -DEADZONE_X:
+                self.cam_target_x = self.player.center_x + DEADZONE_X
+
+            diff_y = self.player.center_y - self.cam_target_y
+            if diff_y > DEADZONE_Y:
+                self.cam_target_y = self.player.center_y - DEADZONE_Y
+            elif diff_y < -DEADZONE_Y:
+                self.cam_target_y = self.player.center_y + DEADZONE_Y
+
+            target_x = self.cam_target_x
+            target_y = self.cam_target_y
 
         half_w = self.width / 2
         half_h = self.height / 2
 
-        cam_x = max(half_w, min(self.cam_target_x, self.map_width - half_w))
-        cam_y = max(half_h, min(self.cam_target_y, self.map_height - half_h))
+        cam_x = max(half_w, min(target_x, self.map_width - half_w))
+        cam_y = max(half_h, min(target_y, self.map_height - half_h))
 
         cur_x, cur_y = self.world_camera.position
         new_x = cur_x + (cam_x - cur_x) * CAMERA_LERP
@@ -335,8 +414,27 @@ class FirstLevel(arcade.Window):
 
         self.world_camera.position = (new_x, new_y)
 
+    def shaker(self, delta_time, intensity=8):
+        offset_x = 0
+        offset_y = 0
+        if self.shake_timer > 0:
+            self.shake_timer -= delta_time
+            offset_x = random.uniform(-intensity, intensity)
+            offset_y = random.uniform(-intensity, intensity)
+
+            cur_x, cur_y = self.world_camera.position
+            self.world_camera.position = (cur_x + offset_x, cur_y + offset_y)
+        
     def on_key_press(self, key, modifiers):
-        if self.player.is_dead:
+        if key == arcade.key.ESCAPE:
+            if not (self.player.is_dead or self.is_fading or self.cutscene_phase > 0):
+                self.player.change_x = 0
+                self.player.change_y = 0
+                pause_view = PauseView(self)
+                self.window.show_view(pause_view)
+            return
+        
+        if self.player.is_dead or self.is_fading or self.cutscene_phase > 0:
             return
     
         if key in (arcade.key.W, arcade.key.UP, arcade.key.SPACE):
@@ -358,8 +456,9 @@ class FirstLevel(arcade.Window):
             self.hit_boxes = True
 
         if key == arcade.key.E and self.switch_on:
-            self.lazer_on = False
+            self.laser_on = False
             self.switch_text.color = arcade.color.LIGHT_GREEN
+            self.switch_text.text = 'Ok'
 
     def on_key_release(self, key, modifiers):
         if key in (arcade.key.A, arcade.key.LEFT, arcade.key.D, arcade.key.RIGHT):
@@ -370,6 +469,14 @@ class FirstLevel(arcade.Window):
 
         if key in (arcade.key.LALT, arcade.key.RALT):
             self.hit_boxes = False
+
+    def on_mouse_press(self, x, y, button, modifiers):
+        if button == arcade.MOUSE_BUTTON_LEFT:
+            if arcade.get_sprites_at_point((x, y), self.pause_btn_list):
+                self.player.change_x = 0
+                self.player.change_y = 0
+                pause_view = PauseView(self)
+                self.window.show_view(pause_view)
 
 if __name__ == "__main__":
     app = FirstLevel()
